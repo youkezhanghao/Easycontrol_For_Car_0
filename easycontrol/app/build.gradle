@@ -25,6 +25,7 @@ android {
     debug {
       buildConfigField "boolean", "ENABLE_DEBUG_FEATURE", "true"
       debuggable true
+      applicationIdSuffix ".debug"   // 新增：Debug 包名变为 top.eiyooooo.easycontrol.app.debug
     }
     release {
       buildConfigField "boolean", "ENABLE_DEBUG_FEATURE", "false"
