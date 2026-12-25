@@ -384,7 +384,7 @@ public class SmallView extends ViewOutlineProvider {
       barViewTimer();
     });
     smallView.buttonMini.setOnClickListener(v -> {
-      clientView.changeToMini(3);
+      clientView.changeToMini(1);
       barViewTimer();
     });
     smallView.buttonFull.setOnClickListener(v -> {
