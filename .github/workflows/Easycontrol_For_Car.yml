@@ -18,6 +18,11 @@ jobs:
 
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@v3
+      with:
+        gradle-version: '8.1.3' # 可指定你需要的 Gradle 版
+    
+    - name: Build with Gradle
+      run: gradle assembleRelease
 
     - name: Build the app
       working-directory: ./easycontrol
