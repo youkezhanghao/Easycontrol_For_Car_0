@@ -36,6 +36,7 @@ android {
       applicationIdSuffix ".debug"   // 新增：Debug 包名变为 top.eiyooooo.easycontrol.app.debug
     }
     release {
+      signingConfig signingConfigs.release // 添加这一行
       buildConfigField "boolean", "ENABLE_DEBUG_FEATURE", "false"
       debuggable false
       minifyEnabled true
