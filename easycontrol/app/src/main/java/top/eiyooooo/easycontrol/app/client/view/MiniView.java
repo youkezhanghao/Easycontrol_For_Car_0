@@ -107,10 +107,11 @@ public class MiniView {
         case MotionEvent.ACTION_UP:
           clientView.lastTouchIsInside = true;
           int flipY = (int) (yy.get() - event.getRawY());
-          if (flipY * flipY < 16) clientView.changeToFull();
-          else clientView.changeToSmall();
-          break;
-      }
+          if (flipY * flipY < 16) {
+            if (lastShowMode == 1) clientView.changeToSmall();
+            else clientView.changeToFull();
+        }
+        break;
       return true;
     });
   }
