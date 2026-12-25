@@ -47,8 +47,10 @@ public class MiniView {
     else if (colorNum == 3) barColor = R.color.bar4;
     miniView.bar.setBackgroundTintList(ColorStateList.valueOf(AppData.main.getResources().getColor(barColor)));
   }
+  private int lastShowMode = 0;
 
   public void show(int mode) {
+    lastShowMode = mode;
     miniViewParams.y = clientView.device.mini_y;
     // 设置监听控制
     setBarListener();
@@ -106,6 +108,7 @@ public class MiniView {
           clientView.lastTouchIsInside = true;
           int flipY = (int) (yy.get() - event.getRawY());
           if (flipY * flipY < 16) clientView.changeToFull();
+          else clientView.changeToSmall();
           break;
       }
       return true;
