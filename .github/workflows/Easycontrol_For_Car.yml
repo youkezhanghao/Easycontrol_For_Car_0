@@ -32,7 +32,12 @@ jobs:
         name: my-build-apk
         path: ./easycontrol/app/build/outputs/apk/debug/*.apk
    
-    - name: Decode and place debug keystore
-      run: |
-        mkdir -p app/keystore
-        echo "${{ secrets.DEBUG_KEYSTORE_BASE64 }}" | base64 -d > app/keystore/debug.keystore
+    - name: Decode keystore
+      run: echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > easycontrol-release.jks
+
+    - name: Build with Gradle
+      run: ./gradlew assembleRelease
+      env:
+        KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
