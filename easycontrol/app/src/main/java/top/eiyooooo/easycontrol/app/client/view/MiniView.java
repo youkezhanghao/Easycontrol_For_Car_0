@@ -52,17 +52,17 @@ public class MiniView {
   public void show(int mode) {
     lastShowMode = mode;
     miniViewParams.y = clientView.device.mini_y;
-    // 设置监听控制
+  // 设置监听控制
     setBarListener();
-    // 显示
+  // 显示
     clientView.viewAnim(miniView.getRoot(), true, PublicTools.dp2px(-40f), 0, (isStart -> {
       if (isStart) {
         miniView.getRoot().setVisibility(View.VISIBLE);
         AppData.windowManager.addView(miniView.getRoot(), miniViewParams);
       }
     }));
-    // 超时检测
-    if (mode != 0 && AppData.setting.getMiniRecoverOnTimeout()) {
+    // 超时检测：0 和 3 都是手动挂起，不启动超时
+    if (mode != 0 && mode != 3 && AppData.setting.getMiniRecoverOnTimeout()) {
       lastTouchOutsideTime = System.currentTimeMillis();
       if (timeoutListenerThread != null) timeoutListenerThread.interrupt();
       timeoutListenerThread = new Thread(() -> timeoutListener(mode));
