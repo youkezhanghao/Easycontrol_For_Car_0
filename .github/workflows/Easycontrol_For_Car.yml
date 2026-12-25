@@ -1,4 +1,4 @@
-name: Easycontrol_For_Car_debug
+name: Easycontrol_For_Car
 
 on:
   workflow_dispatch:
