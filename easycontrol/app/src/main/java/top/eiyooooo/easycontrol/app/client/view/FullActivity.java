@@ -165,12 +165,21 @@ public class FullActivity extends Activity implements SensorEventListener {
       setRequestedOrientation(orientation);
       lastOrientation = orientation;
     } else {
-      fullActivity.buttonLock.setOnClickListener(v -> {
+    // 默认锁定方向，保持与图标状态一致
+    lockOrientation = true;
+    fullActivity.buttonLock.setImageResource(R.drawable.unlock);
+
+    DisplayMetrics metrics = getResources().getDisplayMetrics();
+    lastOrientation = metrics.widthPixels > metrics.heightPixels
+            ? ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+            : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT;
+
+    fullActivity.buttonLock.setOnClickListener(v -> {
         lockOrientation = !lockOrientation;
         fullActivity.buttonLock.setImageResource(lockOrientation ? R.drawable.unlock : R.drawable.lock);
         barViewTimer();
-      });
-    }
+    });
+   }
   }
 
   // 导航栏隐藏
@@ -204,7 +213,7 @@ public class FullActivity extends Activity implements SensorEventListener {
     barViewTimerThread.start();
   }
 
-  private boolean lockOrientation = false;
+  private boolean lockOrientation = true;
   private int lastOrientation = -1;
 
   @Override
