@@ -22,7 +22,7 @@ android {
   }
   signingConfigs {
         release {
-            storeFile file('easycontrol/app/keystores/easycontrol-release.jks') // 密钥文件路径，根据实际位置调整
+            storeFile file('easycontrol/app/keystore/easycontrol-release.jks') // 密钥文件路径，根据实际位置调整
             storePassword System.getenv("KEYSTORE_PASSWORD") ?: "your_password" // 优先读环境变量，否则用明文
             keyAlias System.getenv("KEY_ALIAS") ?: "easycontrol"
             keyPassword System.getenv("KEY_PASSWORD") ?: "your_password"
