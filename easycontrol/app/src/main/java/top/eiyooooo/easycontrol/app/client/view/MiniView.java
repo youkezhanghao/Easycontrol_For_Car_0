@@ -112,6 +112,7 @@ public class MiniView {
             else clientView.changeToFull();
         }
         break;
+      }
       return true;
     });
   }
