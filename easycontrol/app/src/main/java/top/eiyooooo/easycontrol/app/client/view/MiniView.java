@@ -110,9 +110,9 @@ public class MiniView {
           if (flipY * flipY < 16) {
             if (lastShowMode == 1) clientView.changeToSmall();
             else clientView.changeToFull();
-        }
-        break;
-      }
+          }
+          break;
+      } // ← 必须有这个闭合 switch 的括号
       return true;
     });
   }
