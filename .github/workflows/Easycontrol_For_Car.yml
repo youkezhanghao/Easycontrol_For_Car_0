@@ -31,3 +31,8 @@ jobs:
       with:
         name: my-build-apk
         path: ./easycontrol/app/build/outputs/apk/debug/*.apk
+   
+    - name: Decode and place debug keystore
+      run: |
+        mkdir -p app/keystore
+        echo "${{ secrets.DEBUG_KEYSTORE_BASE64 }}" | base64 -d > app/keystore/debug.keystore
